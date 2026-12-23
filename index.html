@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1613">
+  <meta name="description" content="《霍格沃茨：被遗忘的名字》AI 互动文字冒险">
+  <title>霍格沃茨：被遗忘的名字</title>
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=1.3">
+</head>
+<body>
+  <div id="app">
+    <section id="screenLanding" class="screen landing" aria-labelledby="landingTitle">
+      <div class="landing-art" aria-hidden="true"></div>
+      <div class="landing-vignette" aria-hidden="true"></div>
+      <header class="landing-top">
+        <a class="brand-lockup brand-lockup--light" href="#" data-action="landing-top" aria-label="回到首页">
+          <img src="assets/crest.svg" alt="" width="34" height="40">
+          <span>被遗忘的名字</span>
+        </a>
+        <button class="icon-button icon-button--ghost" type="button" data-action="open-settings" aria-label="打开设置" title="设置">
+          <span data-icon="settings"></span>
+        </button>
+      </header>
+      <main class="landing-content">
+        <p class="eyebrow">互动文字冒险</p>
+        <h1 id="landingTitle">霍格沃茨<span>被遗忘的名字</span></h1>
+        <p class="landing-lead">当城堡开始回忆，谁的名字曾被人从历史中轻轻抹去？</p>
+        <div class="landing-actions">
+          <button id="landingContinueBtn" class="button button--primary button--large" type="button" data-action="continue-game">
+            <span data-icon="book-open"></span>
+            <span>继续故事</span>
+          </button>
+          <button class="button button--outline button--large" type="button" data-action="new-game">
+            <span data-icon="feather"></span>
+            <span>开始新的故事</span>
+          </button>
+        </div>
+        <dl class="landing-facts" aria-label="游戏资料">
+          <div><dt>八卷</dt><dd>主线谜团</dd></div>
+          <div><dt>五十余位</dt><dd>可互动人物</dd></div>
+          <div><dt>DeepSeek</dt><dd>动态剧情导演</dd></div>
+        </dl>
+      </main>
+      <footer class="landing-footer">
+        <span>“霍格沃茨会记住每一个来过的人。”</span>
+        <span id="landingServerState">正在连接本地代理…</span>
+      </footer>
+    </section>
+
+    <section id="screenCreate" class="screen create hidden" aria-labelledby="createTitle">
+      <header class="create-header">
+        <button class="button button--text" type="button" data-action="back-to-landing">
+          <span data-icon="chevron-left"></span>
+          <span>返回</span>
+        </button>
+        <div class="brand-lockup">
+          <img src="assets/crest.svg" alt="" width="28" height="32">
+          <span>角色档案</span>
+        </div>
+        <span id="createStepCount" class="step-count">01 / 05</span>
+      </header>
+
+      <div class="create-shell">
+        <aside class="create-rail" aria-label="创建步骤">
+          <div class="create-intro">
+            <p class="eyebrow">入学档案</p>
+            <h1 id="createTitle">故事从你开始</h1>
+            <p>城堡不会替你决定名字、出身与方向。这些选择会持续影响你在霍格沃茨的每一天。</p>
+          </div>
+          <ol class="step-list" id="createStepList">
+            <li class="active" data-step-label="0"><span>01</span><div><strong>时代</strong><small>选择故事所处的时间</small></div></li>
+            <li data-step-label="1"><span>02</span><div><strong>身份</strong><small>姓名、年龄与外貌</small></div></li>
+            <li data-step-label="2"><span>03</span><div><strong>来处</strong><small>家族、学院与魔杖</small></div></li>
+            <li data-step-label="3"><span>04</span><div><strong>天赋</strong><small>擅长之处与个人目标</small></div></li>
+            <li data-step-label="4"><span>05</span><div><strong>确认</strong><small>核对即将启程的你</small></div></li>
+          </ol>
+          <div class="rail-note">
+            <span data-icon="lock-keyhole"></span>
+            <p>角色不会成为救世主或预言之子。你拥有的是理解城堡回应的可能性。</p>
+          </div>
+        </aside>
+
+        <main class="create-main">
+          <div class="create-progress" aria-hidden="true"><span id="createProgressBar"></span></div>
+
+          <div class="create-step active" data-step="0">
+            <p class="eyebrow">第一步 · 时间</p>
+            <h2>你想走进哪个时代？</h2>
+            <p class="step-lead">时代决定哪些熟悉人物会成为世界背景，但不改变故事真正的秘密。</p>
+            <div class="option-grid option-grid--3" id="eraOptions">
+              <label class="choice-card">
+                <input type="radio" name="era" value="canon-marauders" checked>
+                <span class="choice-card__mark"><span data-icon="sparkles"></span></span>
+                <strong>原著 · 亲世代</strong>
+                <small>1970 年代。<br>走廊里流传着掠夺者的名字，战争仍潜伏在远处。</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="era" value="canon-golden">
+                <span class="choice-card__mark"><span data-icon="sparkles"></span></span>
+                <strong>原著 · 子世代</strong>
+                <small>1990 年代。<br>你在熟悉的城堡中生活，但故事不属于原著主角。</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="era" value="original">
+                <span class="choice-card__mark"><span data-icon="compass"></span></span>
+                <strong>原创时代</strong>
+                <small>全新的年代与人物。<br>没有原著角色护航，也不受原著事件束缚。</small>
+              </label>
+            </div>
+          </div>
+
+          <div class="create-step" data-step="1">
+            <p class="eyebrow">第二步 · 身份</p>
+            <h2>历史会如何称呼你？</h2>
+            <p class="step-lead">你已经是霍格沃茨的学生，不需要从转校或新生入学开始。</p>
+            <div class="form-grid">
+              <label class="field field--wide">
+                <span>姓名 <b>必填</b></span>
+                <input id="fieldName" type="text" maxlength="24" placeholder="例如：艾德里安·塞尔温" autocomplete="off">
+              </label>
+              <label class="field">
+                <span>性别</span>
+                <select id="fieldGender">
+                  <option value="女性">女性</option>
+                  <option value="男性">男性</option>
+                  <option value="非二元">非二元</option>
+                  <option value="自定义">自定义（写入补充设定）</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>年龄</span>
+                <input id="fieldAge" type="number" min="10" max="20" value="14">
+              </label>
+              <label class="field">
+                <span>当前年级</span>
+                <select id="fieldGrade">
+                  <option value="1">一年级</option>
+                  <option value="2">二年级</option>
+                  <option value="3">三年级</option>
+                  <option value="4" selected>四年级</option>
+                  <option value="5">五年级</option>
+                  <option value="6">六年级</option>
+                  <option value="7">七年级</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>故事起始年份</span>
+                <input id="fieldStartYear" type="text" maxlength="20" placeholder="留空则由 AI 设定">
+              </label>
+              <label class="field field--wide">
+                <span>外貌特征</span>
+                <textarea id="fieldAppearance" rows="2" maxlength="180" placeholder="发色、眼睛、气质，或任何一眼能记住的特征"></textarea>
+              </label>
+              <label class="field field--wide">
+                <span>性格倾向</span>
+                <textarea id="fieldPersonality" rows="2" maxlength="180" placeholder="谨慎、好奇、固执、温和……不必只写优点"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="create-step" data-step="2">
+            <p class="eyebrow">第三步 · 来处</p>
+            <h2>你从哪里来到城堡？</h2>
+            <p class="step-lead">出身会带来不同的视角与偏见，但不会决定一个人的全部。</p>
+            <div class="subheading">血统背景</div>
+            <div class="option-grid option-grid--4" id="bloodOptions">
+              <label class="choice-card choice-card--compact">
+                <input type="radio" name="blood" value="纯血巫师家族" checked>
+                <strong>纯血家族</strong><small>历史、传统与秘密</small>
+              </label>
+              <label class="choice-card choice-card--compact">
+                <input type="radio" name="blood" value="混血巫师家庭">
+                <strong>混血家庭</strong><small>连接两个世界</small>
+              </label>
+              <label class="choice-card choice-card--compact">
+                <input type="radio" name="blood" value="麻瓜出身">
+                <strong>麻瓜出身</strong><small>最敏锐的探索视角</small>
+              </label>
+              <label class="choice-card choice-card--compact">
+                <input type="radio" name="blood" value="自定义">
+                <strong>自定义</strong><small>在补充设定中说明</small>
+              </label>
+            </div>
+            <div class="form-grid form-grid--top">
+              <label class="field field--wide">
+                <span>家族与家庭情况</span>
+                <textarea id="fieldFamily" rows="2" maxlength="220" placeholder="家族传统、家庭成员、成长经历，或你希望保留的谜团"></textarea>
+              </label>
+            </div>
+            <div class="subheading">学院</div>
+            <div class="option-grid option-grid--5" id="houseOptions">
+              <label class="choice-card choice-card--compact house-card house-card--gryffindor">
+                <input type="radio" name="house" value="格兰芬多">
+                <strong>格兰芬多</strong><small>勇气与担当</small>
+              </label>
+              <label class="choice-card choice-card--compact house-card house-card--slytherin">
+                <input type="radio" name="house" value="斯莱特林">
+                <strong>斯莱特林</strong><small>野心与机敏</small>
+              </label>
+              <label class="choice-card choice-card--compact house-card house-card--ravenclaw">
+                <input type="radio" name="house" value="拉文克劳">
+                <strong>拉文克劳</strong><small>智慧与好奇</small>
+              </label>
+              <label class="choice-card choice-card--compact house-card house-card--hufflepuff">
+                <input type="radio" name="house" value="赫奇帕奇">
+                <strong>赫奇帕奇</strong><small>忠诚与坚韧</small>
+              </label>
+              <label class="choice-card choice-card--compact">
+                <input type="radio" name="house" value="由分院帽决定" checked>
+                <strong>交给分院帽</strong><small>由 AI 根据性格决定</small>
+              </label>
+            </div>
+            <div class="form-grid form-grid--top">
+              <label class="field field--wide">
+                <span>魔杖</span>
+                <div class="input-with-button">
+                  <input id="fieldWand" type="text" maxlength="120" placeholder="木材、杖芯、长度与特性；也可以留空由 AI 生成">
+                  <button class="button button--secondary button--small" type="button" id="generateWandBtn">
+                    <span data-icon="wand-sparkles"></span><span>随机生成</span>
+                  </button>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="create-step" data-step="3">
+            <p class="eyebrow">第四步 · 天赋</p>
+            <h2>你天生更擅长什么？</h2>
+            <p class="step-lead">最多选择两项普通天赋。真正特殊的能力无法被主动选择，只能在故事中逐渐显现。</p>
+            <div class="talent-grid" id="talentOptions">
+              <label class="talent-option"><input type="checkbox" name="talent" value="咒语天赋"><span><b>咒语天赋</b><small>更快掌握施咒节奏与细微变化</small></span></label>
+              <label class="talent-option"><input type="checkbox" name="talent" value="魔药天赋"><span><b>魔药天赋</b><small>对材料与火候有敏锐直觉</small></span></label>
+              <label class="talent-option"><input type="checkbox" name="talent" value="变形天赋"><span><b>变形天赋</b><small>擅长理解形态之间的边界</small></span></label>
+              <label class="talent-option"><input type="checkbox" name="talent" value="魔法生物亲和"><span><b>魔法生物亲和</b><small>更容易获得非人生命的回应</small></span></label>
+              <label class="talent-option"><input type="checkbox" name="talent" value="观察与记忆能力"><span><b>观察与记忆</b><small>留意细节，并记住异常之处</small></span></label>
+              <label class="talent-option"><input type="checkbox" name="talent" value="古代魔法理论"><span><b>古代魔法理论</b><small>熟悉符号、谱系与失落理论</small></span></label>
+            </div>
+            <div class="form-grid form-grid--top">
+              <label class="field field--wide">
+                <span>个人目标</span>
+                <textarea id="fieldGoal" rows="2" maxlength="220" placeholder="你想在霍格沃茨寻找什么，成为怎样的人？"></textarea>
+              </label>
+              <label class="field field--wide">
+                <span>补充设定 <em>可选</em></span>
+                <textarea id="fieldCustom" rows="3" maxlength="400" placeholder="任何尚未写到的特征、关系、习惯或特殊经历。请不要写入“无敌”“全知”等设定。"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="create-step" data-step="4">
+            <p class="eyebrow">第五步 · 确认档案</p>
+            <h2>城堡已经记下你的名字</h2>
+            <p class="step-lead">如果还有想调整的地方，可以返回上一步修改。</p>
+            <div class="review-layout">
+              <article class="review-card review-card--portrait">
+                <div class="portrait-mark"><img src="assets/crest.svg" alt=""></div>
+                <p class="eyebrow">霍格沃茨学生档案</p>
+                <h3 id="reviewName">未命名学生</h3>
+                <p id="reviewMeta">—</p>
+                <dl id="reviewIdentity"></dl>
+              </article>
+              <div class="review-sections" id="reviewSections"></div>
+            </div>
+          </div>
+
+          <div class="create-actions">
+            <button id="createPrevBtn" class="button button--text" type="button">
+              <span data-icon="chevron-left"></span><span>上一步</span>
+            </button>
+            <div class="create-actions__right">
+              <span id="createHint" class="form-hint"></span>
+              <button id="createNextBtn" class="button button--primary" type="button">
+                <span>继续</span><span data-icon="chevron-right"></span>
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section id="screenGame" class="screen game hidden" aria-label="游戏主界面">
+      <header class="mobile-topbar">
+        <button class="icon-button" type="button" data-action="toggle-mobile-nav" aria-label="打开导航" title="导航"><span data-icon="menu"></span></button>
+        <div class="brand-lockup"><img src="assets/crest.svg" alt="" width="24" height="28"><span id="mobileTitle">故事</span></div>
+        <button class="icon-button" type="button" data-action="open-settings" aria-label="打开设置" title="设置"><span data-icon="settings"></span></button>
+      </header>
+
+      <aside class="side-nav" id="sideNav">
+        <div class="side-nav__brand">
+          <img src="assets/crest.svg" alt="" width="38" height="44">
+          <div><span>霍格沃茨</span><strong>被遗忘的名字</strong></div>
+          <button class="icon-button side-nav__close" type="button" data-action="toggle-mobile-nav" aria-label="关闭导航"><span data-icon="x"></span></button>
+        </div>
+        <nav class="side-nav__links" aria-label="游戏导航">
+          <button class="nav-item active" type="button" data-view="story"><span data-icon="book-open"></span><span>故事</span><small id="navTurnCount">0</small></button>
+          <button class="nav-item" type="button" data-view="clues"><span data-icon="scan-search"></span><span>线索</span><small id="navClueCount">0</small></button>
+          <button class="nav-item" type="button" data-view="npcs"><span data-icon="users"></span><span>人物</span><small id="navNpcCount">0</small></button>
+          <button class="nav-item" type="button" data-view="profile"><span data-icon="scroll-text"></span><span>档案</span></button>
+        </nav>
+        <div class="side-nav__spacer"></div>
+        <div class="side-nav__player">
+          <span class="house-dot" id="sideHouseDot"></span>
+          <div><strong id="sidePlayerName">—</strong><small id="sidePlayerMeta">—</small></div>
+        </div>
+        <div class="side-nav__tools">
+          <button type="button" data-action="open-saves"><span data-icon="save"></span><span>存档</span></button>
+          <button type="button" data-action="open-settings"><span data-icon="sliders-horizontal"></span><span>设置</span></button>
+          <button type="button" data-action="new-game"><span data-icon="plus"></span><span>新游戏</span></button>
+        </div>
+      </aside>
+      <div class="nav-scrim" data-action="toggle-mobile-nav"></div>
+
+      <main class="game-stage">
+        <section id="viewStory" class="view view--story active" data-view-panel="story">
+          <header class="story-scene-bar">
+            <div>
+              <p class="eyebrow">当前场景</p>
+              <h1 id="sceneLocation">霍格沃茨</h1>
+            </div>
+            <div class="scene-meta">
+              <span><span data-icon="book-marked"></span><b id="sceneEra">时代未定</b></span>
+              <span><span data-icon="clock"></span><b id="sceneDate">尚未开始</b></span>
+            </div>
+          </header>
+          <div id="storyFeed" class="story-feed" aria-live="polite"></div>
+          <div id="pendingTurn" class="pending-turn hidden" role="status" aria-live="polite">
+            <div class="pending-turn__sigil"><img src="assets/crest.svg" alt=""></div>
+            <div><strong>城堡正在回应</strong><span id="pendingText">正在梳理人物、线索与世界状态…</span></div>
+            <span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="composer-wrap" id="composerWrap">
+            <div id="choiceTray" class="choice-tray" aria-label="可选行动"></div>
+            <form id="actionForm" class="action-form">
+              <label class="sr-only" for="actionInput">输入你的行动</label>
+              <textarea id="actionInput" rows="1" maxlength="500" placeholder="描述你想说的话或想做的事…" disabled></textarea>
+              <button id="sendActionBtn" class="send-button" type="submit" aria-label="执行行动" title="执行行动" disabled>
+                <span data-icon="send"></span>
+              </button>
+            </form>
+            <div class="composer-foot">
+              <span id="composerHint">Enter 发送 · Shift + Enter 换行</span>
+              <button type="button" data-action="open-settings" class="text-link"><span data-icon="key-round"></span><span id="composerKeyState">检查 AI 连接</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="viewClues" class="view view--board" data-view-panel="clues">
+          <header class="view-header">
+            <div><p class="eyebrow">调查手记</p><h1>被城堡藏起的线索</h1><p>线索不会自动等于真相。把它们放在一起，留意相互矛盾的地方。</p></div>
+            <div class="view-stat"><strong id="clueTotal">0</strong><span>已记录</span></div>
+          </header>
+          <div class="board-layout">
+            <div id="clueList" class="board-list"></div>
+            <article id="clueDetail" class="detail-sheet detail-sheet--empty">
+              <span data-icon="scan-search"></span>
+              <h2>选择一条线索</h2>
+              <p>这里会显示发现经过、你的理解，以及它在当前剧情中的位置。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="viewNpcs" class="view view--board" data-view-panel="npcs">
+          <header class="view-header">
+            <div><p class="eyebrow">人物关系</p><h1>你在城堡里认识的人</h1><p>每个人都有自己的目标、记忆与判断，关系不会因剧情需要而重置。</p></div>
+            <div class="view-stat"><strong id="npcTotal">0</strong><span>已结识</span></div>
+          </header>
+          <div class="npc-layout">
+            <div id="npcGrid" class="npc-grid"></div>
+          </div>
+        </section>
+
+        <section id="viewProfile" class="view view--profile" data-view-panel="profile">
+          <header class="view-header">
+            <div><p class="eyebrow">学生档案</p><h1 id="profileName">未命名学生</h1><p id="profileSubtitle">霍格沃茨学生</p></div>
+            <button class="button button--secondary button--small" type="button" data-action="open-saves"><span data-icon="save"></span><span>存档管理</span></button>
+          </header>
+          <div class="profile-grid">
+            <article class="profile-card profile-card--identity" id="profileIdentityCard"></article>
+            <article class="profile-card profile-card--progress" id="profileProgressCard"></article>
+            <article class="profile-card profile-card--growth" id="profileGrowthCard"></article>
+            <article class="profile-card profile-card--choices" id="profileChoicesCard"></article>
+            <article class="profile-card profile-card--journal" id="profileJournalCard"></article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="context-rail" aria-label="当前状态">
+        <div class="context-card context-card--chapter">
+          <div class="context-card__top"><span class="eyebrow">当前卷章</span><span id="plotPercent">0%</span></div>
+          <h2 id="plotTitle">城堡的回声</h2>
+          <p id="plotNode">尚未启程</p>
+          <div class="progress-track"><span id="plotProgressBar"></span></div>
+          <div class="context-card__foot"><span>探索进度</span><strong id="plotFocus">等待角色创建</strong></div>
+          <div class="audit-meter" title="每 5 回合强制复核人物关系、新线索与跨日时间">
+            <div><span>状态核对</span><b id="railAudit">0 / 5</b></div>
+            <div class="progress-track"><span id="railAuditBar"></span></div>
+          </div>
+        </div>
+
+        <div class="context-card">
+          <div class="context-card__heading"><span data-icon="moon"></span><h3>此刻的城堡</h3></div>
+          <dl class="context-list">
+            <div><dt>时间</dt><dd id="railDate">—</dd></div>
+            <div><dt>地点</dt><dd id="railLocation">—</dd></div>
+          </dl>
+          <p class="context-event" id="railEvent">你的故事尚未写下第一行。</p>
+        </div>
+
+        <div class="context-card">
+          <div class="context-card__heading"><span data-icon="scan-search"></span><h3>最近线索</h3></div>
+          <div id="railClues" class="rail-list"></div>
+        </div>
+
+        <div class="context-card">
+          <div class="context-card__heading"><span data-icon="users"></span><h3>重要关系</h3></div>
+          <div id="railNpcs" class="rail-list"></div>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" data-action="close-modal"></div>
+
+  <section id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="modal__header">
+      <div><p class="eyebrow">本地代理</p><h2 id="settingsTitle">DeepSeek 设置</h2></div>
+      <button class="icon-button" type="button" data-action="close-modal" aria-label="关闭设置"><span data-icon="x"></span></button>
+    </header>
+    <div class="modal__body">
+      <div id="proxyStatus" class="status-banner">
+        <span data-icon="loader-circle" class="spin"></span>
+        <div><strong>正在检查本地代理</strong><small>等待 /api/status 返回…</small></div>
+      </div>
+      <label class="field">
+        <span>本次会话 API Key <em>推荐写入 .env</em></span>
+        <div class="input-with-button">
+          <input id="sessionKeyInput" type="password" placeholder="sk-…（只保存在当前浏览器会话）" autocomplete="off" spellcheck="false">
+          <button class="icon-button icon-button--bordered" id="toggleKeyVisibility" type="button" aria-label="显示密钥" title="显示或隐藏密钥"><span data-icon="eye"></span></button>
+        </div>
+        <small class="field-note">若本地代理已通过环境变量配置密钥，此处可以留空。密钥不会写入存档文件。</small>
+      </label>
+      <div class="form-grid">
+        <label class="field">
+          <span>模型</span>
+          <select id="modelSelect">
+            <option value="deepseek-chat">deepseek-chat（推荐）</option>
+            <option value="deepseek-reasoner">deepseek-reasoner</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>最大输出长度</span>
+          <select id="maxTokensSelect">
+            <option value="1800">1800 · 精简</option>
+            <option value="2600" selected>2600 · 推荐</option>
+            <option value="3600">3600 · 详尽</option>
+            <option value="4800">4800 · 长篇</option>
+          </select>
+        </label>
+        <label class="field field--wide">
+          <span>叙事温度 <output id="temperatureOutput">0.85</output></span>
+          <input id="temperatureRange" type="range" min="0.2" max="1.2" step="0.05" value="0.85">
+          <small class="field-note">越高越自由多变，越低越稳定克制。建议保持 0.75–0.95。</small>
+        </label>
+      </div>
+      <div class="modal-note">
+        <span data-icon="shield-check"></span>
+        <p>DeepSeek 请求由本机代理转发。请勿把包含真实密钥的 <code>.env</code> 发给他人或上传到公开仓库。</p>
+      </div>
+    </div>
+    <footer class="modal__footer">
+      <button class="button button--text" type="button" data-action="close-modal">取消</button>
+      <button id="saveSettingsBtn" class="button button--primary" type="button"><span data-icon="check"></span><span>保存设置</span></button>
+    </footer>
+  </section>
+
+  <section id="savesModal" class="modal modal--wide hidden" role="dialog" aria-modal="true" aria-labelledby="savesTitle">
+    <header class="modal__header">
+      <div><p class="eyebrow">记忆封存</p><h2 id="savesTitle">存档管理</h2></div>
+      <button class="icon-button" type="button" data-action="close-modal" aria-label="关闭存档"><span data-icon="x"></span></button>
+    </header>
+    <div class="modal__body">
+      <div id="saveSlots" class="save-slots"></div>
+      <div class="save-tools">
+        <button id="exportSaveBtn" class="button button--secondary" type="button"><span data-icon="download"></span><span>导出当前存档</span></button>
+        <button id="importSaveBtn" class="button button--secondary" type="button"><span data-icon="upload"></span><span>导入存档文件</span></button>
+        <input id="importFileInput" type="file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <footer class="modal__footer">
+      <button class="button button--text" type="button" data-action="close-modal">关闭</button>
+    </footer>
+  </section>
+
+  <section id="confirmModal" class="modal modal--small hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <header class="modal__header">
+      <div><h2 id="confirmTitle">确认操作</h2></div>
+      <button class="icon-button" type="button" data-action="close-modal" aria-label="关闭"><span data-icon="x"></span></button>
+    </header>
+    <div class="modal__body">
+      <p id="confirmMessage" class="confirm-message"></p>
+    </div>
+    <footer class="modal__footer">
+      <button class="button button--text" type="button" data-action="close-modal">取消</button>
+      <button id="confirmActionBtn" class="button button--danger" type="button">确认</button>
+    </footer>
+  </section>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/world-data.js?v=1.3"></script>
+  <script src="js/app.js?v=1.3"></script>
+</body>
+</html>
